@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students Management System[SMS]</title>
+    <link rel="stylesheet" href="styleformain.css">
+
+
+
+    <style>
+              
+    /*  Mobile Adjustments */
+
+    
+
+       @media screen and (max-width: 600px) {
+    .container {
+        display: flex;
+        flex-direction: column; 
+        align-items: center; 
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        padding: 20px 0;
+        min-height: 100vh;             
+        height: auto;
+    }
+
+    #home-section {
+        width: 90%;
+        margin-bottom: 150px;
+    }
+
+    #login-form {
+        width: 90%;
+        max-width: 350px;
+        margin: 290px auto; 
+    }
+
+    h1 { 
+        font-size: 26px; 
+        line-height: 1.2;
+    }
+}
+
+    @media screen and (max-width: 600px) {
+        .navbar {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        ul {
+            padding: 0;
+            display: flex;
+            flex-direction: column; 
+            gap: 10px;
+
+        }
+
+    
+        h1 { font-size: 28px; }
+        h2.logo { font-size: 24px; }
+        
+     
+        .card, .container, #add-section, #view-section {
+            width: 95%;
+            margin: 10px auto;
+            padding: 10px;
+        }
+
+        
+        #view-section {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 500px; 
+        }
+
+        input, .btnn, .btn {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 12px; /* Bigger tap target */
+        }  
+    }
+
+
+
+    </style>
+
+
+</head>
+<body>
+   <header>
+     <nav class="navbar">
+        <div>
+            <h2 class="logo">SMS</h2> 
+                
+        </div> 
+     
+        <ul>
+           <li><a href="#" onclick="showSection('home')">Home</a></li>
+           <li><a href="#" onclick="showSection('add')">Add Student</a></li>
+           <li><a href="#" onclick="showSection('view')">View Students</a></li>
+        </ul>
+
+      
+    
+        </nav>
+          
+
+        <!--home page-->
+    <div class="container">
+        <section id="home-section">
+            <h1>Welcome to the System<br><span class="highlight">Management</span><br> Student</h1>
+            <p>This web page allows you dealing with the student's data easily</p>
+        </section>
+
+              <!--login form -->
+
+           <div class="card" id="login-form">
+    <h2>Login here </h2>
+    
+        <input type="email"  name="email" placeholder="Enter email here">
+        <input type="password" name="password" placeholder="Enter password here">
+             <!--error message-->
+        <div class="error">The registration is faild, try again</div>
+        <button class="btnn" onclick="handleLogin()">Login</button>
+    
+         <p class="link">Don't have an account?</p> <br>
+         <a href="creat.html">Sing up here</a>
+  </div>
+
+    </header>
+
+
+               <!--add student page-->
+        <section id="add-section" style="display:none;">
+            <h3>Add a new student</h3>
+            <form id="student-form">
+                <input type="hidden" id="edit-index">
+                <input type="text" id="name" placeholder="Student name" required>
+                <input type="number" id="age" placeholder="Age" required>
+                <input type="text" id="Subject" placeholder="Subject" required>
+                <input type="number" id="grads" placeholder="Grads" required>
+                <button type="submit" id="submit-btn">save</button>
+            </form>
+        </section>
+ 
+
+
+        <!--view students page-->
+        <section id="view-section" style="display:none;">
+              <!--serch conner-->
+             <div class="search">
+                
+                <input class="srch" type="search" id="search-bar-input" placeholder="Enter Student ">
+                <button  type="button" class="btn" id="search-bar-input" onclick="search()">Search</button>
+            </div>
+            <h3>Students List</h3>
+            <table id="student-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Subject</th>
+                        <th>Grads</th>
+                        <th>procedure</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list"></tbody>
+            </table>
+        </section>
+    </div>
+         
+       
+     
+
+
+    <script src="script.js"></script>
+</body>
+</html>
